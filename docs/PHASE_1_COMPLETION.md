@@ -6,7 +6,7 @@
 
 ### Project Structure
 ```
-projects/meshprobe/
+./
 ├── README.md                          # Project overview
 ├── package.json                       # Workspace configuration
 ├── docs/
@@ -163,8 +163,7 @@ projects/meshprobe/
 
 ```bash
 # Install dependencies (already completed)
-cd projects/meshprobe
-npm install
+npm ci --include=dev
 
 # Run discovery module tests (25 tests passing)
 cd discovery

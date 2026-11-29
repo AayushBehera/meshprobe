@@ -25,7 +25,7 @@
 ## Run locally
 
 ```bash
-# from projects/meshprobe
+# from the repository root
 npm run fixtures:dev
 ```
 

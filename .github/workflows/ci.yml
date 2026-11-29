@@ -18,28 +18,20 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: projects/meshprobe/package-lock.json
+          cache-dependency-path: package-lock.json
       - name: Install
-        working-directory: projects/meshprobe
         run: npm ci --include=dev
       - name: Install Chromium
-        working-directory: projects/meshprobe
         run: npx playwright install --with-deps chromium
       - name: TypeScript checks
-        working-directory: projects/meshprobe
         run: npm run typecheck
       - name: Unit/integration tests
-        working-directory: projects/meshprobe
         run: npm test
       - name: Discovery tests
-        working-directory: projects/meshprobe
         run: npm run test:discovery
       - name: Browser interop tests
-        working-directory: projects/meshprobe
         run: npm run test:interop
       - name: Build frontend
-        working-directory: projects/meshprobe
         run: npm run build
       - name: Production preflight (local-safe)
-        working-directory: projects/meshprobe
         run: npm run production:check

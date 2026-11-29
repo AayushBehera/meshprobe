@@ -125,8 +125,7 @@ DiscoveryService (Orchestration)
 
 ```bash
 # Install dependencies
-cd projects/meshprobe
-npm install
+npm ci --include=dev
 
 # Run tests (25 tests, all passing)
 cd discovery

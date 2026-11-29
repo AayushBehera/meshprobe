@@ -3,8 +3,7 @@
 ## Commands
 
 ```bash
-cd projects/meshprobe
-npm install                 # install all workspaces
+npm ci --include=dev        # install all workspaces
 npm test                    # core unit + integration tests (vitest)
 npm run test:discovery      # Phase 1 discovery module unit tests
 npm run test:interop        # real Chromium cross-origin suite

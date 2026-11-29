@@ -9,8 +9,7 @@ MeshProbe answers a question that JSON validation alone cannot: **can another we
 ## Quick start
 
 ```bash
-cd projects/meshprobe
-npm install
+npm ci --include=dev
 npm run fixtures:dev     # 8 fixture origins: 4011-4014 test harness + 4101-4104 demo (separate terminal/background)
 npm run dev:api          # API on :3001
 npm run dev              # frontend on :3000, proxies /api to :3001

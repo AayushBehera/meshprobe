@@ -5,7 +5,7 @@ Scope: local release-candidate verification and hardening only. No deployment, p
 
 ## 1. Actual architecture
 
-MeshProbe remains a modular monolith in `projects/meshprobe/`:
+MeshProbe is a modular monolith in the repository root:
 
 - `core/src/` — deterministic engine: URL/SSRF policy, safe fetch, discovery, 56-check catalog, validation, security checks, evidence/redaction, JSON/HTML reports.
 - `backend/src/` — Express API and in-memory scan store/job runner (`/api/health`, `/api/catalog`, `/api/discovery`, `/api/scans`, results/report, `/api/assistant/explain`).

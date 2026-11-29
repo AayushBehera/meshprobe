@@ -2,7 +2,6 @@ services:
   - type: web
     name: meshprobe-api
     runtime: node
-    rootDir: projects/meshprobe
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run serve
     healthCheckPath: /api/health

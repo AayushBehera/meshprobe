@@ -17,8 +17,7 @@ This document prepares MeshProbe for the selected stack. **No public deployment 
 ## 1. Local preflight
 
 ```bash
-cd projects/meshprobe
-npm ci
+npm ci --include=dev
 npm run production:check
 # full local check including browser interop (requires Chromium + fixtures)
 npm run integration:check
@@ -26,7 +25,7 @@ npm run integration:check
 
 ## 2. Cloudflare Pages (frontend)
 
-- **Root directory:** `projects/meshprobe` (if deploying from monorepo)
+- **Root directory:** repository root
 - **Build command:** `npm ci --include=dev && npm run build`
 - **Build output:** `frontend/dist`
 - **Node version:** 22
@@ -36,7 +35,7 @@ npm run integration:check
 
 ## 3. Render (backend API)
 
-- **Root directory:** `projects/meshprobe`
+- **Root directory:** repository root
 - **Build command:** `npm ci --include=dev && npm run build`
 - **Start command:** `npm run serve`
 - **Health check path:** `/api/health`

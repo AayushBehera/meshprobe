@@ -170,8 +170,7 @@ Test Files  4 passed (4)
 
 ```bash
 # Install dependencies (already completed)
-cd projects/meshprobe
-npm install
+npm ci --include=dev
 
 # Run tests (already completed - all passing)
 cd discovery
@@ -257,18 +256,18 @@ npm run preview
 
 ```bash
 # Check project structure
-ls projects/meshprobe/
+ls .
 
 # Check files count
-find projects/meshprobe -type f \( -name "*.ts" -o -name "*.tsx" \) | grep -v node_modules | wc -l
+find . -type f \( -name "*.ts" -o -name "*.tsx" \) | grep -v node_modules | wc -l
 # Expected: 28
 
 # Run tests
-cd projects/meshprobe/discovery && npm test
+cd discovery && npm test
 # Expected: 25 tests passing
 
 # Check frontend
-ls projects/meshprobe/frontend/src/pages/
+ls frontend/src/pages/
 # Expected: OverviewPage.tsx, ScannerPage.tsx, DiscoveryPage.tsx, ValidatorPage.tsx, SecurityPage.tsx, EvidencePage.tsx
 ```
 
