@@ -5,11 +5,16 @@ import { api } from "../services/api.js";
 import { Card, ErrorBanner, Loading, StatusPill, SummaryStrip } from "../components/ui.js";
 import type { TestProfile } from "../types/scan.js";
 
-const FIXTURES = ["http://127.0.0.1:4011/", "http://127.0.0.1:4012/", "http://127.0.0.1:4013/"];
+const FIXTURES = [
+  import.meta.env.VITE_FIXTURE_COMPATIBLE_URL,
+  import.meta.env.VITE_FIXTURE_MISCONFIGURED_URL,
+  import.meta.env.VITE_FIXTURE_RESTRICTED_URL,
+].filter((url): url is string => Boolean(url));
+const DEFAULT_TARGET = FIXTURES[0] ?? "";
 
 export default function ScannerPage() {
   const { start, current, error } = useScans();
-  const [url, setUrl] = useState(FIXTURES[0]);
+  const [url, setUrl] = useState(DEFAULT_TARGET);
   const [profile, setProfile] = useState<TestProfile>("passive");
   const [authorized, setAuthorized] = useState(false);
   const [busy, setBusy] = useState(false);

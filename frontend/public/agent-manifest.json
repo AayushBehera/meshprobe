@@ -19,7 +19,7 @@
     "mock": false,
     "byok_router": "https://api.openrouter.ai/api/v1"
   },
-  "allowed_peers": ["http://127.0.0.1:4014"],
+  "allowed_peers": [],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
@@ -44,7 +44,7 @@
       }
     ],
     "imports": [
-      { "network": "reference_peer", "url": "http://127.0.0.1:4014/meshprobe_reference_peer" }
+      { "network": "reference_peer",       "url": "reference_peer" }
     ],
     "link_updates": { "mode": "browser-local" }
   },
