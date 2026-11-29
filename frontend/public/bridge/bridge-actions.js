@@ -1,7 +1,7 @@
 // Reads MeshProbe shares with independently hosted peers through its action bridge.
 // Only public scan observations are shared. No credentials, no private context,
 // no active testing and no writes are available to a caller.
-const CALLERS = ['http://127.0.0.1:4011', 'http://127.0.0.1:4014'];
+const CALLERS = [];
 
 async function readScan(scanId) {
   const response = await fetch(`/api/scans/${encodeURIComponent(scanId)}`, {
