@@ -1,0 +1,53 @@
+name: Deploy (template)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_frontend:
+        description: 'Deploy frontend to Cloudflare Pages'
+        type: boolean
+        default: false
+      deploy_fixtures:
+        description: 'Deploy fixture workers to Cloudflare'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: projects/meshprobe/package-lock.json
+      - name: Install
+        working-directory: projects/meshprobe
+        run: npm ci --include=dev
+      - name: Build frontend
+        working-directory: projects/meshprobe
+        run: npm run build
+      # Configure secrets before enabling:
+      # - CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+      # - RENDER deploy hook or API key (if using Render deploy action)
+      # - DATABASE_URL / SENTRY_DSN only in runtime env, never in frontend
+      - name: Deploy frontend (Cloudflare Pages)
+        if: inputs.deploy_frontend
+        working-directory: projects/meshprobe/frontend
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler pages deploy dist --project-name "$CLOUDFLARE_PAGES_PROJECT"
+      - name: Deploy fixture workers (Cloudflare Workers)
+        if: inputs.deploy_fixtures
+        working-directory: projects/meshprobe/fixtures/workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          echo "Deploy each fixture worker with its wrangler config after setting real origins/secrets."

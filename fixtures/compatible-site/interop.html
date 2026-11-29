@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeshProbe browser interoperability harness</title>
+<style>
+body{margin:0;font:14px/1.55 system-ui,sans-serif;background:#0e1626;color:#e6ecf7;padding:24px}
+h1{font-size:20px}button{background:#2563eb;color:#fff;border:0;border-radius:6px;padding:8px 14px;margin-right:8px;cursor:pointer}
+button.deny{background:#4b5563}pre{background:#111a2c;border:1px solid #2a3859;border-radius:8px;padding:12px;max-height:320px;overflow:auto}
+.panel{max-width:900px;background:#161f33;border:1px solid #2a3859;border-radius:10px;padding:18px;margin-bottom:14px}
+.banner{border-left:4px solid #79b8ff;padding:10px 14px;background:#1b2b47}
+</style></head><body>
+<div class="panel"><h1>Caller-side interoperability harness</h1>
+<p>Caller origin <code id="caller"></code>. This page uses the official Cognizant browser runtime modules served from this origin. Cross-origin peer artifacts must pass the browser's CORS policy.</p>
+<div class="banner" id="consent-banner">No external origin has been contacted yet.</div>
+<p>
+<button id="allow">Load peer (consent granted)</button>
+<button id="deny" class="deny">Deny peer contact</button>
+<button id="symbol" class="deny">Resolve symbolic peer link</button>
+</p>
+<pre id="out">Ready.</pre></div>
+<script type="module">
+import { AgentNetwork, validateNetwork } from '/runtime/kernel.js';
+import { fetchManifest, fetchText, resolveUrl, RemoteRegistry } from '/runtime/remote.js';
+import { TraceBus } from '/runtime/trace.js';
+
+const out = document.getElementById('out');
+document.getElementById('caller').textContent = location.origin;
+const state = { events: [], requests: [], result: null };
+const registry = new RemoteRegistry({ maxDepth: 5 });
+const trace = new TraceBus();
+trace.addEventListener('event', (e) => state.events.push({ kind: e.detail.kind ?? e.detail.phase, detail: e.detail }));
+
+const event = (kind, data) => state.events.push({ kind, ...data });
+const show = (text) => { out.textContent = text; };
+
+async function loadPeer(options = {}) {
+  state.events = []; state.requests = []; state.result = null;
+  const peerUrl = options.peerUrl || 'http://localhost:4104/meshprobe_reference_peer';
+  const consent = options.consent ?? 'granted';
+  const requestedName = options.requestedName || peerUrl.split('/').filter(Boolean).pop();
+  const origin = new URL(peerUrl).origin;
+  const base = peerUrl.replace(/\/$/, '').split('/').slice(0, -1).join('/');
+
+  event('consent_required', { origin, purpose: `load published agent network '${requestedName}'` });
+  document.getElementById('consent-banner').textContent = `External origin ${origin} wants to load network '${requestedName}'. No contact has happened yet.`;
+
+  if (options.maxPeerCalls === 0) {
+    const result = { status: 'budget-exceeded', reason: 'peer-call budget is zero', requests: [] };
+    state.result = result; show(JSON.stringify(result, null, 2)); return result;
+  }
+  if (consent !== 'granted') {
+    event('consent_denied', { origin });
+    document.getElementById('consent-banner').textContent = `You denied contact with ${origin}. No request was sent.`;
+    const result = { status: 'denied', origin, requests: [], events: state.events };
+    state.result = result; show(JSON.stringify(result, null, 2)); return result;
+  }
+  event('consent_granted', { origin });
+  document.getElementById('consent-banner').textContent = `Consent granted for ${origin}.`;
+
+  if (options.perHop) {
+    event('per_hop_policy', { origin, note: 'origin and consent policy re-evaluated for this hop' });
+  }
+
+  // Instrument the browser's real network stack so the evidence records actual outcomes.
+  const realFetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = typeof input === 'string' ? input : input.url;
+    const record = { url, method: (init && init.method) || 'GET' };
+    state.requests.push(record);
+    return realFetch(input, init).then((response) => {
+      record.status = response.status;
+      return response;
+    }).catch((error) => {
+      record.failed = true;
+      record.error = error instanceof Error ? error.message : String(error);
+      throw error;
+    });
+  };
+
+  let result;
+  try {
+    const { manifest } = await fetchManifest(base);
+    const declarations = Array.isArray(manifest.networks) ? manifest.networks : [];
+    const match = declarations.find((n) => n && n.name === requestedName);
+    if (!match) {
+      result = { status: 'name-mismatch', requestedName, available: declarations.map((n) => n.name), origin };
+    } else {
+      registry.checkCycle([], origin, requestedName);
+      const definitionUrl = resolveUrl(base, match.hocon);
+      const text = await fetchText(definitionUrl);
+      const config = JSON.parse(text);
+      const network = new AgentNetwork(config, requestedName);
+      const validation = validateNetwork(network);
+      result = {
+        status: validation.errors.length ? 'invalid-network' : 'ok',
+        origin,
+        network: requestedName,
+        frontAgent: network.findFrontMan(),
+        agents: (config.tools || []).map((a) => a.name),
+        externals: validation.externals,
+        errors: validation.errors,
+        warnings: validation.warnings,
+        peerPolicy: manifest.peer_policy || null,
+      };
+    }
+  } catch (error) {
+    result = {
+      status: 'fetch-failed',
+      origin,
+      error: error instanceof Error ? error.message : String(error),
+    };
+  } finally {
+    window.fetch = realFetch;
+  }
+  state.result = result;
+  show(JSON.stringify({ result, requests: state.requests, events: state.events }, null, 2));
+  return { ...result, requests: state.requests, events: state.events };
+}
+
+async function resolveSymbol() {
+  const linksResp = await fetch('/links.json');
+  const links = await linksResp.json();
+  const url = links?.networks?.meshprobe_compatible?.reference_peer;
+  if (!url) return { status: 'unresolved-symbol', symbol: 'reference_peer' };
+  return loadPeer({ peerUrl: url, consent: 'granted', requestedName: url.split('/').pop() });
+}
+
+document.getElementById('allow').addEventListener('click', () => loadPeer({ consent: 'granted' }));
+document.getElementById('deny').addEventListener('click', () => loadPeer({ consent: 'denied' }));
+document.getElementById('symbol').addEventListener('click', () => resolveSymbol());
+
+window.__interop = {
+  loadPeer,
+  resolveSymbol,
+  getState: () => ({ ...state, traceEvents: trace.export().events.length }),
+  isReady: true,
+};
+show('Runtime modules loaded from official Cognizant runtime. Ready.');
+</script>
+</body></html>

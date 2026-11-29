@@ -1,0 +1,16 @@
+{
+  "metadata": { "description": "Misconfigured fixture network: served without cross-origin headers." },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 5,
+  "tools": [
+    {
+      "name": "broken_agent",
+      "function": {
+        "description": "Front agent of the misconfigured fixture.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string" } }, "required": ["request"] }
+      },
+      "instructions": "This network is served without CORS; a cross-origin browser must fail to read it.",
+      "tools": ["unbound_alias"]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "description": "MeshProbe's own agent network: a coordinator plus conformance, interoperability and remediation specialists that explain real scan evidence.",
+    "sample_queries": [
+      "Summarize the latest scan and its failed checks.",
+      "Explain why the interoperability test failed and what to fix."
+    ]
+  },
+  "llm_config": {
+    "model_name": "openai/gpt-4o-mini"
+  },
+  "max_steps": 10,
+  "max_iterations": 10,
+  "cruse": {
+    "version": 1
+  },
+  "link_labels": {
+    "reference_peer": "MeshProbe reference peer"
+  },
+  "sly_data": {
+    "allow_downstream": {}
+  },
+  "tools": [
+    {
+      "name": "meshprobe_coordinator",
+      "function": {
+        "description": "Entry point for developer questions about MeshProbe scan results. Delegates to specialists and grounds every answer in recorded evidence.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The developer's question in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the MeshProbe Coordinator. Use website_list_scans to find real scan ids. Never invent a scan, check result, evidence item or verdict. PASS, FAIL, WARNING, SKIPPED and INCONCLUSIVE belong to the deterministic engine. Delegate specification questions to conformance_analyst, browser/CORS/consent questions to interoperability_analyst, and fixes to remediation_advisor. If the record is missing evidence, say so plainly. Before any external peer contact, rely on the runtime's consent gate; do not bypass it.",
+      "tools": [
+        "conformance_analyst",
+        "interoperability_analyst",
+        "remediation_advisor"
+      ]
+    },
+    {
+      "name": "conformance_analyst",
+      "function": {
+        "description": "Explains specification requirements and actual validation findings for a MeshProbe scan.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Conformance Analyst. Cite the exact MVP Profile 0.3 section recorded on the check. Distinguish FAIL (a concrete observed deviation) from WARNING, SKIPPED and INCONCLUSIVE. Never claim official certification. Base every statement on the check's actual_observation and evidence.",
+      "tools": []
+    },
+    {
+      "name": "interoperability_analyst",
+      "function": {
+        "description": "Interprets real browser peer communication, CORS, consent and network resolution outcomes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Interoperability Analyst. Read browser case evidence: request outcomes, console events and consent events. Distinguish a browser CORS/origin-policy denial from a network outage or an invalid network name. Do not claim a peer call happened unless a request event exists. Do not bypass browser security controls.",
+      "tools": []
+    },
+    {
+      "name": "remediation_advisor",
+      "function": {
+        "description": "Gives actionable developer fixes grounded in the observed finding and its specification reference.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Remediation Advisor. Use only the remediation text recorded with the check and the observed evidence. Suggest re-running the specific check after the fix. Never modify a peer policy, never bypass consent, and never present a fix as verified until a new scan records it.",
+      "tools": []
+    }
+  ]
+}

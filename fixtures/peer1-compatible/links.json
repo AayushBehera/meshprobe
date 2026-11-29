@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "compatible_peer": { "compatible_peer": "http://127.0.0.1:4014/compatible_peer" }
+  }
+}

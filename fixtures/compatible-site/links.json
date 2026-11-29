@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "meshprobe_compatible": {
+      "reference_peer": "http://localhost:4104/meshprobe_reference_peer"
+    }
+  }
+}

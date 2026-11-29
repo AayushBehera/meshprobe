@@ -1,0 +1,20 @@
+{
+  "metadata": {},
+  "tools": [
+    {
+      "name": "duplicate_agent",
+      "function": {},
+      "tools": ["does_not_exist"]
+    },
+    {
+      "name": "duplicate_agent",
+      "instructions": "",
+      "tools": []
+    }
+  ],
+  "sly_data": {
+    "allow_downstream": { "*": true }
+  },
+  "include": "./publisher-only.hocon",
+  "max_steps": -1
+}

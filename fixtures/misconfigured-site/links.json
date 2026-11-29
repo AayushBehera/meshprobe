@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "wrong_network_name": {
+      "unbound_symbol": "http://localhost:4104/meshprobe_reference_peer"
+    }
+  }
+}

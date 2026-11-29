@@ -1,0 +1,69 @@
+{
+  "brand": "MeshProbe Assistant",
+  "networks": [
+    {
+      "name": "meshprobe_network",
+      "front_man": "meshprobe_coordinator",
+      "hocon": "./meshprobe.network.json",
+      "description": "Coordinates grounded conformance, interoperability and remediation explanations from real MeshProbe scan records.",
+      "tags": ["agentified-website", "meshprobe", "developer-tools"],
+      "sample_queries": [
+        "Summarize the latest scan and its failed checks.",
+        "Explain why the interoperability test failed and what to fix.",
+        "List the recorded scans for this site."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.openrouter.ai/api/v1"
+  },
+  "allowed_peers": ["http://127.0.0.1:4014"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "MeshProbe contacts a peer only after the visitor explicitly consents in the browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meshprobe_network",
+    "front_man": "meshprobe_coordinator",
+    "available": false,
+    "reason": "Static bundle; capabilities are exposed as same-origin site actions."
+  },
+  "theme": { "primary": "#79b8ff" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meshprobe_network",
+        "front_man": "meshprobe_coordinator",
+        "aliases": ["meshprobe_network", "meshprobe_coordinator", "meshprobe"],
+        "url": "meshprobe_network"
+      }
+    ],
+    "imports": [
+      { "network": "reference_peer", "url": "http://127.0.0.1:4014/meshprobe_reference_peer" }
+    ],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_scans",
+      "get_scan",
+      "explain_finding",
+      "start_authorized_scan"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "brand": "MeshProbe Misconfigured Fixture",
+  "networks": [
+    {
+      "name": "misconfigured_network",
+      "front_man": "broken_agent",
+      "hocon": "./misconfigured_network.network.json",
+      "description": "Deliberately broken fixture: network artifacts omit CORS and the link map has a dangling binding.",
+      "tags": ["agentified-website", "meshprobe-fixture"],
+      "sample_queries": ["Try to load my network."]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Fixture: no peers permitted." },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "misconfigured_network", "front_man": "broken_agent", "aliases": ["misconfigured_network"], "url": "unbound_alias" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true }
+}

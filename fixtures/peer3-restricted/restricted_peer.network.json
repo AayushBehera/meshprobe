@@ -1,0 +1,15 @@
+{
+  "metadata": { "description": "Restricted fixture network: peer invocation is denied by policy before any result is returned." },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 5,
+  "tools": [
+    {
+      "name": "restricted_agent",
+      "function": {
+        "description": "Front agent of the restricted fixture.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string" } }, "required": ["request"] }
+      },
+      "instructions": "Refuse peer calls from denied origins. Report the policy decision without executing the request."
+    }
+  ]
+}

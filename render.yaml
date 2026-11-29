@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: meshprobe-api
+    runtime: node
+    rootDir: projects/meshprobe
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run serve
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MESHPROBE_AUTHORIZATION_REQUIRED
+        value: "true"
+      - key: MESHPROBE_ALLOW_LOCAL_ORIGINS
+        value: "false"
+      # Set in Render dashboard (do not commit secrets):
+      # MESHPROBE_FRONTEND_ORIGIN=https://<your-pages>.pages.dev
+      # MESHPROBE_ALLOWED_ORIGINS=https://<your-pages>.pages.dev
+      # MESHPROBE_PUBLIC_BASE_URL=https://<your-render>.onrender.com
+      # DATABASE_URL=postgresql://... (optional)
+      # SENTRY_DSN=https://... (optional)

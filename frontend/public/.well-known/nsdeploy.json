@@ -1,0 +1,8 @@
+{
+  "protocol": "nsdeploy-discovery/v1",
+  "site": "MeshProbe",
+  "manifest": "/agent-manifest.json",
+  "links": "/links.json",
+  "networks": ["meshprobe_network"],
+  "description": "Public discovery metadata. Not an alternate execution path."
+}

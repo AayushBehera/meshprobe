@@ -1,0 +1,13 @@
+:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: #0b1020; color: #e6edf7; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+h1 { font-size: 28px; margin: 0 0 8px; color: #8ab4ff; }
+h2 { font-size: 15px; color: #9fb0c8; margin: 32px 0 8px; text-transform: uppercase; letter-spacing: .08em; }
+p { color: #b6c4d8; line-height: 1.6; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #1e2c48; color: #8ab4ff; font-size: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+button { border: 1px solid #2f4266; background: #16223a; color: #e6edf7; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; text-align: left; }
+button:hover { background: #203455; border-color: #4e7ac2; }
+label { display: flex; align-items: center; gap: 8px; margin: 16px 0; color: #c6d3e5; }
+pre { background: #080d18; border: 1px solid #243250; border-radius: 10px; padding: 16px; overflow: auto; min-height: 90px; font-size: 12px; line-height: 1.5; color: #a9c5ee; }

@@ -1,0 +1,25 @@
+{
+  "brand": "MeshProbe Compatible Fixture",
+  "networks": [
+    {
+      "name": "compatible_peer",
+      "front_man": "coordinator",
+      "hocon": "./compatible_peer.network.json",
+      "description": "A correctly published agent network used for real cross-origin interoperability tests.",
+      "tags": ["agentified-website", "meshprobe-fixture"],
+      "sample_queries": ["What can this peer do?", "Report your network name."]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": ["http://127.0.0.1:4011", "http://127.0.0.1:4014"],
+  "peer_policy": { "mode": "open", "deny_origins": [], "note": "Fixture: peer contact requires browser consent." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "compatible_peer", "front_man": "coordinator", "available": false, "reason": "Static fixture; no MCP facade." },
+  "theme": { "primary": "#3b82f6" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "compatible_peer", "front_man": "coordinator", "aliases": ["compatible_peer", "coordinator"], "url": "compatible_peer" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false }
+}

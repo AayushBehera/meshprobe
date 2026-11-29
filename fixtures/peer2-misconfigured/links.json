@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "misconfigured_network": { "unbound_alias": "http://127.0.0.1:4999/no_such_network" }
+  }
+}

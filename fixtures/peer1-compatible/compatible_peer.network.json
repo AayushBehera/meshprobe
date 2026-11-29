@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "description": "A conforming two-agent fixture network used to verify cross-origin peer loading and execution.",
+    "sample_queries": ["What is your network?", "Summarise your capabilities."]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 5,
+  "max_iterations": 5,
+  "cruse": { "version": 1 },
+  "link_labels": { "http://127.0.0.1:4014/compatible_peer": "Compatible Peer" },
+  "tools": [
+    {
+      "name": "coordinator",
+      "function": {
+        "description": "Front agent. Reports the peer's network identity and delegates simple lookups.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string", "description": "The visitor request in plain language." } }, "required": ["request"] }
+      },
+      "instructions": "You are the front agent of the compatible fixture network. Answer only from the facts supplied by your tools. State the network name as compatible_peer. Never request credentials or private context.",
+      "tools": ["site_facts"]
+    },
+    {
+      "name": "site_facts",
+      "function": {
+        "description": "Returns the public facts published by this fixture site.",
+        "parameters": { "type": "object", "properties": { "topic": { "type": "string" } }, "required": ["topic"] }
+      },
+      "instructions": "Return only public fixture facts: network name compatible_peer, profile compatible, synthetic data only."
+    }
+  ]
+}

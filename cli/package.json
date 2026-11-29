@@ -1,0 +1,10 @@
+{
+  "name": "meshprobe-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "meshprobe": "src/index.ts" },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

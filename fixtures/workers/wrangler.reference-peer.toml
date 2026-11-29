@@ -1,0 +1,13 @@
+name = "meshprobe-fixture-reference-peer"
+main = "worker.mjs"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "../peer1-compatible"
+binding = "ASSETS"
+
+[vars]
+FIXTURE_PROFILE = "compatible-peer"
+CORS_ENABLED = "true"
+NETWORK_CORS = "true"
+REDIRECT_TARGET = "https://REPLACE_WITH_PEER_ORIGIN/agent-manifest.json"

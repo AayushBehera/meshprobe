@@ -1,0 +1,23 @@
+{
+  "brand": "MeshProbe Reference Peer",
+  "networks": [
+    {
+      "name": "meshprobe_reference_peer",
+      "front_man": "reference_agent",
+      "hocon": "./meshprobe_reference_peer.network.json",
+      "description": "An independently hosted peer network loaded into the caller's browser after consent.",
+      "tags": ["agentified-website", "meshprobe-fixture", "reference-peer"],
+      "sample_queries": ["What is your published status?"]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.openrouter.ai/api/v1", "mock": true },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "No further peer hops." },
+  "linking": {
+    "protocol": "meshprobe-link/v1",
+    "exports": [
+      { "network": "meshprobe_reference_peer", "front_man": "reference_agent", "aliases": ["meshprobe_reference_peer"], "url": "meshprobe_reference_peer" }
+    ]
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true }
+}

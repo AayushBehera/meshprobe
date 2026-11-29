@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compatible peer — MeshProbe fixture</title><link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap">
+<span class="badge">Fixture profile: compatible</span>
+<h1>Compatible agentic website</h1>
+<p>This origin publishes a well-formed manifest, resolved network and peer link map with CORS enabled. It is the caller in the interoperability demo; an independently hosted copy on port 4014 acts as the peer.</p>
+<h2>Consent gate</h2>
+<label><input type="checkbox" id="consent" checked> Allow this browser session to contact the peer origin</label>
+<h2>Browser test actions</h2>
+<div class="grid">
+<button data-case="discover-compatible">Discover peer manifest</button>
+<button data-case="load-network-compatible">Load peer network</button>
+<button data-case="resolve-link">Resolve named peer link</button>
+<button data-case="peer-call">Invoke peer (consent granted)</button>
+<button data-case="invalid-network-name">Request invalid network name</button>
+<button data-case="execution-limit">Exceed execution budget</button>
+<button data-case="credential-isolation">Check credential isolation</button>
+<button data-case="sly-data-isolation">Check private-context isolation</button>
+<button data-case="misconfigured-peer">Attempt misconfigured peer load</button>
+<button data-case="unavailable-peer">Contact unavailable peer</button>
+<button data-case="failure-handling">Check failure handling</button>
+</div>
+<h2>Observed browser trace</h2><pre id="fixture-output">Choose an action above.</pre>
+</div><script src="/harness.js"></script></body></html>

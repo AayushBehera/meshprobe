@@ -1,0 +1,27 @@
+{
+  "brand": "MeshProbe Restricted Fixture",
+  "networks": [
+    {
+      "name": "restricted_peer",
+      "front_man": "restricted_agent",
+      "hocon": "./restricted_peer.network.json",
+      "description": "Deliberately restricted fixture: valid artifacts, but peer policy denies the caller origins.",
+      "tags": ["agentified-website", "meshprobe-fixture"],
+      "sample_queries": ["What is your peer policy?"]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": ["http://127.0.0.1:4011", "http://127.0.0.1:4014"],
+    "note": "Fixture: denies the compatible caller origins."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "restricted_peer", "front_man": "restricted_agent", "aliases": ["restricted_peer"], "url": "restricted_peer" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true }
+}

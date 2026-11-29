@@ -1,0 +1,22 @@
+{
+  "metadata": { "description": "A valid network published by an origin that intentionally denies cross-origin access." },
+  "llm_config": { "model_name": "meshprobe-test-model" },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "restricted_guide",
+      "function": {
+        "description": "The front agent of the restricted fixture.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string" } }, "required": ["request"] }
+      },
+      "instructions": "Answer only from local facts. Do not contact peers.",
+      "tools": ["restricted_facts"]
+    },
+    {
+      "name": "restricted_facts",
+      "function": { "description": "Returns the restricted fixture's public facts.", "parameters": { "type": "object", "properties": {}, "required": [] } },
+      "instructions": "Return published facts only.",
+      "tools": []
+    }
+  ]
+}

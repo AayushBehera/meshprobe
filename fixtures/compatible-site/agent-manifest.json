@@ -1,0 +1,51 @@
+{
+  "brand": "MeshProbe Compatible Fixture",
+  "networks": [
+    {
+      "name": "meshprobe_compatible",
+      "front_man": "compatible_guide",
+      "hocon": "./meshprobe_compatible.network.json",
+      "description": "A conforming Open Agentic Website used by MeshProbe's browser interoperability demo.",
+      "tags": ["agentified-website", "meshprobe-fixture"],
+      "sample_queries": ["What does this compatible fixture publish?", "Ask the reference peer for its status."]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openrouter.ai/api/v1",
+    "mock": true,
+    "byok_router": "https://api.openrouter.ai/api/v1"
+  },
+  "allowed_peers": ["http://localhost:4104"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the independently hosted reference peer may be contacted, after consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meshprobe_compatible",
+    "front_man": "compatible_guide",
+    "available": false,
+    "reason": "Static fixture; no public MCP facade."
+  },
+  "theme": { "primary": "#2563eb" },
+  "linking": {
+    "protocol": "meshprobe-link/v1",
+    "exports": [
+      {
+        "network": "meshprobe_compatible",
+        "front_man": "compatible_guide",
+        "aliases": ["meshprobe_compatible", "compatible_guide"],
+        "url": "http://localhost:4104/meshprobe_reference_peer"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true
+  }
+}

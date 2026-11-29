@@ -1,0 +1,26 @@
+{
+  "brand": "MeshProbe Restricted Fixture",
+  "networks": [
+    {
+      "name": "meshprobe_restricted",
+      "front_man": "restricted_guide",
+      "hocon": "./meshprobe_restricted.network.json",
+      "description": "A structurally valid site whose host deliberately withholds CORS and whose peer policy denies the caller.",
+      "tags": ["agentified-website", "meshprobe-fixture"]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.openrouter.ai/api/v1", "mock": true },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": ["http://localhost:4101"],
+    "note": "Cross-origin reads and the caller origin are deliberately denied."
+  },
+  "linking": {
+    "protocol": "meshprobe-link/v1",
+    "exports": [
+      { "network": "meshprobe_restricted", "front_man": "restricted_guide", "aliases": ["meshprobe_restricted"], "url": "meshprobe_restricted" }
+    ]
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": false }
+}

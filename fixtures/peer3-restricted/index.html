@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restricted peer — MeshProbe fixture</title><link rel="stylesheet" href="/styles.css"></head>
+<body><div class="wrap">
+<span class="badge">Fixture profile: restricted</span>
+<h1>Restricted agentic website</h1>
+<p>This origin publishes valid artifacts and CORS, but its peer policy is <code>closed</code> and denies the caller origins. The caller must read the policy and make no peer invocation.</p>
+<h2>Consent gate</h2>
+<label><input type="checkbox" id="consent" checked> Allow reading the restricted site's public policy</label>
+<h2>Browser test actions</h2>
+<div class="grid">
+<button data-case="restricted-peer">Check denied peer policy</button>
+<button data-case="consent-denied">Check denied consent (uncheck box first)</button>
+<button data-case="discover-compatible">Control: compatible peer discovery</button>
+</div>
+<h2>Observed browser trace</h2><pre id="fixture-output">Choose an action above.</pre>
+</div><script src="/harness.js"></script></body></html>

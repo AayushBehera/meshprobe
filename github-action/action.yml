@@ -1,0 +1,110 @@
+name: 'MeshProbe conformance scan'
+description: 'Run deterministic Open Agentic Web conformance and security checks and publish an evidence-backed report artifact.'
+author: 'MeshProbe'
+
+inputs:
+  target-url:
+    description: 'HTTP(S) URL of the agentic website to scan.'
+    required: true
+  profile:
+    description: 'passive (public artifacts only), active, or full (includes real browser tests).'
+    required: false
+    default: 'passive'
+  authorized:
+    description: 'Set true only when you own or are authorized to actively test the target.'
+    required: false
+    default: 'false'
+  interop:
+    description: 'Run the real-browser interoperability suite (requires fixture origins to be running).'
+    required: false
+    default: 'false'
+  fixtures:
+    description: 'Start the bundled local fixture origins before running browser tests.'
+    required: false
+    default: 'false'
+  fail-on-blocking:
+    description: 'Fail the workflow step when blocking (FAIL with critical/high severity) findings exist.'
+    required: false
+    default: 'true'
+  out-dir:
+    description: 'Directory for JSON/HTML report artifacts.'
+    required: false
+    default: 'meshprobe-report'
+
+outputs:
+  report-json:
+    description: 'Path to the JSON report.'
+    value: ${{ steps.meshprobe.outputs.report-json }}
+  report-html:
+    description: 'Path to the HTML report.'
+    value: ${{ steps.meshprobe.outputs.report-html }}
+  pass:
+    description: 'Number of PASS checks.'
+    value: ${{ steps.meshprobe.outputs.pass }}
+  fail:
+    description: 'Number of FAIL checks.'
+    value: ${{ steps.meshprobe.outputs.fail }}
+  blocking:
+    description: 'Number of blocking findings.'
+    value: ${{ steps.meshprobe.outputs.blocking }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Install MeshProbe workspace
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm ci --include=dev
+
+    - name: Install Chromium for browser tests
+      if: ${{ inputs.interop == 'true' || inputs.fixtures == 'true' }}
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npx playwright install --with-deps chromium
+
+    - name: Start local fixtures
+      if: ${{ inputs.fixtures == 'true' }}
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        node scripts/fixtures-dev.mjs > meshprobe-fixtures.log 2>&1 &
+        echo $! > meshprobe-fixtures.pid
+        for i in $(seq 1 20); do
+          if curl -fsS http://127.0.0.1:4011/api/health >/dev/null 2>&1; then break; fi
+          sleep 1
+        done
+
+    - name: Run MeshProbe scan
+      id: meshprobe
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      env:
+        MESHPROBE_TARGET_URL: ${{ inputs.target-url }}
+        MESHPROBE_PROFILE: ${{ inputs.profile }}
+        MESHPROBE_AUTHORIZED: ${{ inputs.authorized }}
+        MESHPROBE_INTEROP: ${{ inputs.interop }}
+        MESHPROBE_OUT_DIR: ${{ inputs.out-dir }}
+        MESHPROBE_FAIL_ON_BLOCKING: ${{ inputs.fail-on-blocking }}
+        GITHUB_STEP_SUMMARY: ${{ env.GITHUB_STEP_SUMMARY }}
+        GITHUB_OUTPUT: ${{ env.GITHUB_OUTPUT }}
+      run: npx tsx github-action/src/index.ts
+
+    - name: Stop local fixtures
+      if: ${{ always() && inputs.fixtures == 'true' }}
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        if [ -f meshprobe-fixtures.pid ]; then kill "$(cat meshprobe-fixtures.pid)" 2>/dev/null || true; fi
+
+    - name: Upload report artifact
+      if: ${{ always() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: meshprobe-report
+        path: ${{ github.workspace }}/${{ inputs.out-dir }}
+        if-no-files-found: warn

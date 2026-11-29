@@ -1,0 +1,13 @@
+name = "meshprobe-fixture-misconfigured"
+main = "worker.mjs"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "../peer2-misconfigured"
+binding = "ASSETS"
+
+[vars]
+FIXTURE_PROFILE = "misconfigured"
+CORS_ENABLED = "true"
+NETWORK_CORS = "false"
+REDIRECT_TARGET = "https://REPLACE_WITH_PEER_ORIGIN/agent-manifest.json"

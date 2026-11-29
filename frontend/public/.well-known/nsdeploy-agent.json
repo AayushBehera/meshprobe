@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent/v1",
+  "network": "meshprobe_network",
+  "front_man": "meshprobe_coordinator",
+  "manifest": "/agent-manifest.json",
+  "description": "MeshProbe's public front agent metadata."
+}

@@ -1,0 +1,61 @@
+{
+  "name": "meshprobe-workspace",
+  "version": "1.0.0",
+  "description": "MeshProbe - Open Agentic Web interoperability, conformance and security testing workbench",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "discovery",
+    "validation",
+    "interoperability",
+    "security",
+    "evidence",
+    "agents",
+    "cli",
+    "github-action"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace meshprobe-frontend",
+    "dev:api": "tsx backend/src/server.ts",
+    "dev:fixtures": "node scripts/fixtures-dev.mjs",
+    "fixtures:dev": "node scripts/fixtures-dev.mjs",
+    "serve": "tsx backend/src/server.ts",
+    "build": "npm run build --workspace meshprobe-frontend",
+    "build:api": "tsc -p backend/tsconfig.json",
+    "cli": "tsx cli/src/index.ts",
+    "test": "vitest run --config vitest.config.ts",
+    "test:discovery": "npm test --workspace discovery",
+    "test:interop": "tsx tests/browser/run.ts",
+    "test:all": "npm run test && npm run test:discovery && npm run test:interop",
+    "lint": "npm run lint --workspace meshprobe-frontend",
+    "typecheck": "node scripts/typecheck.mjs",
+    "integration:check": "node scripts/integration-check.mjs",
+    "production:check": "node scripts/production-check.mjs"
+  },
+  "keywords": [
+    "agentic-web",
+    "interoperability",
+    "conformance",
+    "testing",
+    "browser"
+  ],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2"
+  },
+  "optionalDependencies": {
+    "@sentry/node": "^10.0.0",
+    "pg": "^8.16.0"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "express": "^5.3.0",
+    "tsx": "^4.23.15"
+  }
+}

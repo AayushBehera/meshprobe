@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeshProbe Compatible Fixture</title>
+<style>body{margin:0;font:15px/1.6 system-ui,sans-serif;background:#0e1626;color:#e6ecf7;padding:40px}
+code{background:#1c2740;padding:2px 6px;border-radius:4px}a{color:#79b8ff}.card{max-width:760px;background:#161f33;border:1px solid #2a3859;border-radius:12px;padding:24px}
+ul{padding-left:20px}</style></head><body><div class="card">
+<h1>Compatible Agentic Website</h1>
+<p>This independent origin (<code>localhost:4101</code>) publishes a conforming <code>agent-manifest.json</code>, a resolved network definition, and <code>links.json</code> with a symbolic peer binding.</p>
+<ul>
+<li><a href="/agent-manifest.json">agent-manifest.json</a></li>
+<li><a href="/meshprobe_compatible.network.json">meshprobe_compatible.network.json</a></li>
+<li><a href="/links.json">links.json</a></li>
+<li><a href="/interop.html">Browser interoperability harness</a></li>
+</ul>
+<p id="status">Loading published manifest…</p>
+</div>
+<script type="module">
+const r = await fetch('/agent-manifest.json');
+const m = await r.json();
+document.getElementById('status').textContent = `Published network: ${m.networks[0].name} · front agent: ${m.networks[0].front_man}`;
+window.__fixtureReady = true;
+</script>
+</body></html>

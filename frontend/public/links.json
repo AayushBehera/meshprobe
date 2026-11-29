@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "networks": {
+    "meshprobe_network": {
+      "meshprobe_network": "http://127.0.0.1:3001/meshprobe_network",
+      "meshprobe": "http://127.0.0.1:3001/meshprobe_network",
+      "reference_peer": "http://127.0.0.1:4014/meshprobe_reference_peer"
+    },
+    "meshprobe": {
+      "meshprobe": "http://127.0.0.1:3001/meshprobe_network",
+      "coordinator": "http://127.0.0.1:3001/meshprobe_network"
+    }
+  }
+}

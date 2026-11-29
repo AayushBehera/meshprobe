@@ -1,0 +1,14 @@
+name = "meshprobe-fixture-restricted"
+main = "worker.mjs"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "../peer3-restricted"
+binding = "ASSETS"
+
+[vars]
+FIXTURE_PROFILE = "restricted"
+CORS_ENABLED = "true"
+NETWORK_CORS = "true"
+DENY_ORIGINS = "https://REPLACE_WITH_CALLER_ORIGIN"
+REDIRECT_TARGET = "https://REPLACE_WITH_PEER_ORIGIN/agent-manifest.json"

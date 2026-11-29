@@ -1,0 +1,22 @@
+{
+  "metadata": { "description": "A minimal two-agent peer network hosted on an independent origin." },
+  "llm_config": { "model_name": "meshprobe-test-model" },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "reference_agent",
+      "function": {
+        "description": "Front agent that answers with the reference peer's published status.",
+        "parameters": { "type": "object", "properties": { "request": { "type": "string" } }, "required": ["request"] }
+      },
+      "instructions": "Return only the facts from reference_facts. Never describe the caller's private context.",
+      "tools": ["reference_facts"]
+    },
+    {
+      "name": "reference_facts",
+      "function": { "description": "Returns the reference peer's status facts.", "parameters": { "type": "object", "properties": {}, "required": [] } },
+      "instructions": "Return only published facts: status=available, role=reference-peer.",
+      "tools": []
+    }
+  ]
+}

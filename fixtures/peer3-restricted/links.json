@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "restricted_peer": { "restricted_peer": "http://127.0.0.1:4013/restricted_peer" }
+  }
+}

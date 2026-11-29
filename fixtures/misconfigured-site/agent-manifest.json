@@ -1,0 +1,21 @@
+{
+  "brand": "MeshProbe Misconfigured Fixture",
+  "networks": [
+    {
+      "name": "meshprobe_broken",
+      "front_man": "missing_front_agent",
+      "hocon": "./broken.network.json",
+      "description": "Deliberately misconfigured: invalid peer policy, wrong front agent and invalid network definition.",
+      "tags": ["agentified-website", "meshprobe-fixture"]
+    }
+  ],
+  "llm_router": { "base_url": "not-a-url", "mock": true },
+  "allowed_peers": ["ftp://invalid-peer"],
+  "peer_policy": { "mode": "invalid-mode", "deny_origins": "not-an-array" },
+  "linking": {
+    "protocol": "meshprobe-link/v1",
+    "exports": [
+      { "network": "meshprobe_broken", "front_man": "missing_front_agent", "url": "unbound_symbol" }
+    ]
+  }
+}
